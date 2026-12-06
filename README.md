@@ -2,11 +2,11 @@
 
 A simple Python application for Windows that reminds users to look away from their screens and rest their eyes using the **20-20-20 rule**: every 20 minutes, look at something approximately 20 feet away for at least 20 seconds.
 
-![alt text](GUI_screenshot1.png)
+![alt text](imgs/GUI_screenshot1.png)
 
-![alt text](GUI_screenshot2.png)
+![alt text](imgs/GUI_screenshot2.png)
 
-![alt text](GUI_screenshot3.png)
+![alt text](imgs/GUI_screenshot3.png)
 
 ## Setup & Installation
 
