@@ -11,6 +11,7 @@ def resource_path(filename):
 
 import tkinter as tk
 from tkinter import messagebox
+import winsound
 
 TWENTY_MINS = 1200
 TWENTY_SECS = 20
@@ -81,6 +82,8 @@ def workCountdown():
 
         root.after(1000, workCountdown)
     else:
+        shake_window()
+
         messagebox.showinfo("Time to Rest Your Eyes!", "Look away from your screen for 20 secs at something 20 feet away! (^ᴗ^)")
 
         breakCountdown()
@@ -101,8 +104,24 @@ def breakCountdown():
     else:
         remaining_work_time = TWENTY_MINS
         remaining_break_time = TWENTY_SECS
+
+        shake_window()
+        messagebox.showinfo("Back to Work!", "(^o^)/ Your eyes got their rest! Time to get back to work!")
         workCountdown()
 
+# function to make the application window shake
+def shake_window():
+    x = root.winfo_x()
+    y = root.winfo_y()
+
+    offsets = [0, -10, 10, -10, 10, -5, 5, 0]
+
+    def shake(i=0):
+        if i < len(offsets):
+            root.geometry(f"+{x + offsets[i]}+{y}")
+            root.after(50, lambda: shake(i + 1))
+
+    shake()
 
 if __name__ == "__main__":
     main()
